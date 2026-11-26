@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SyntxStylizer</AssemblyName>
+    <RootNamespace>SyntxStylizer</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <Target Name="CreateDesktopShortcut" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec ContinueOnError="true" Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$d=[Environment]::GetFolderPath('Desktop'); $s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $d 'SyntxStylizer.lnk')); $s.TargetPath='$(TargetDir)$(AssemblyName).exe'; $s.WorkingDirectory='$(TargetDir)'; $s.IconLocation='$(TargetDir)$(AssemblyName).exe,0'; $s.Save()&quot;" />
+  </Target>
+
+</Project>
